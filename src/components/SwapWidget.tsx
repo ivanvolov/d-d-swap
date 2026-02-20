@@ -6,19 +6,19 @@ import { useSwap } from '../hooks/useSwap'
 import { useTokenBalance } from '../hooks/useTokenBalance'
 import { useDemo } from '../config/demo'
 
-const CORN_PUNS = [
-  'Shuck yeah!',
-  'A-maize-ing swap!',
-  'Ear we go!',
-  "That's un-corn-ventional!",
-  'Corn-gratulations!',
-  'Popping off!',
-  "You're on the cob!",
-  'Kernel approved!',
+const DND_MESSAGES = [
+  'Roll for success!',
+  'Critical hit!',
+  'Natural 20!',
+  'Quest complete!',
+  'Spell cast successfully!',
+  'Magic in progress...',
+  'Adventure awaits!',
+  'Treasure acquired!',
 ]
 
-function getRandomPun() {
-  return CORN_PUNS[Math.floor(Math.random() * CORN_PUNS.length)]
+function getRandomMessage() {
+  return DND_MESSAGES[Math.floor(Math.random() * DND_MESSAGES.length)]
 }
 
 export function SwapWidget() {
@@ -36,7 +36,7 @@ export function SwapWidget() {
   const [amountIn, setAmountIn] = useState('')
   const [amountOut, setAmountOut] = useState('')
   const [tradeType, setTradeType] = useState<'EXACT_INPUT' | 'EXACT_OUTPUT'>('EXACT_INPUT')
-  const [pun, setPun] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
 
   const balanceIn = useTokenBalance(tokenIn)
   const balanceOut = useTokenBalance(tokenOut)
@@ -94,7 +94,7 @@ export function SwapWidget() {
 
   const handleSwap = useCallback(async () => {
     await executeSwap(tokenIn)
-    setPun(getRandomPun())
+    setSuccessMessage(getRandomMessage())
   }, [executeSwap, tokenIn])
 
   const gasEstimate = quoteResult?.quote?.gasFeeUSD
@@ -107,7 +107,7 @@ export function SwapWidget() {
     <div className="swap-widget">
       <div className="swap-header">
         <h2>Swap</h2>
-        <div className="swap-header-corn">corn-vert your tokens</div>
+        <div className="swap-header-corn">Cast your exchange spell</div>
       </div>
 
       {/* Token In */}
@@ -154,7 +154,7 @@ export function SwapWidget() {
       {/* Swap direction button */}
       <div className="swap-direction">
         <button className="swap-direction-btn" onClick={handleSwapTokens} title="Switch tokens">
-          <span className="corn-arrow">🌽</span>
+          <span className="corn-arrow">🎲</span>
         </button>
       </div>
 
@@ -216,14 +216,14 @@ export function SwapWidget() {
       {/* Error */}
       {error && (
         <div className="swap-error">
-          <span>Oh shucks!</span> {error}
+          <span>Critical failure!</span> {error}
         </div>
       )}
 
       {/* Success */}
       {txHash && (
         <div className="swap-success">
-          <div className="swap-success-pun">{pun}</div>
+          <div className="swap-success-pun">{successMessage}</div>
           {isDemoMode ? (
             <div className="swap-demo-notice">Demo mode - no real transaction sent</div>
           ) : (
@@ -253,14 +253,14 @@ export function SwapWidget() {
             : loading
               ? 'Fetching best price...'
               : swapping
-                ? 'Shucking in progress...'
+                ? 'Casting spell...'
                 : !hasAmount
                   ? 'Enter an amount'
                   : !quoteResult
                     ? 'Enter an amount'
                     : isDemoMode
                       ? 'Swap (Demo)'
-                      : 'Swap'}
+                      : 'Cast Swap'}
         </button>
       )}
     </div>

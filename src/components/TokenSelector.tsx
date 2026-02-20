@@ -23,7 +23,7 @@ export function TokenSelector({ selected, onSelect, otherToken, chainId }: Token
 
       {isOpen && (
         <div className="token-dropdown">
-          <div className="token-dropdown-header">Select a kernel</div>
+          <div className="token-dropdown-header">Choose your token</div>
           {tokens.map((token) => {
             const isDisabled = token.address === otherToken.address
             return (

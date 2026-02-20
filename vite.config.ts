@@ -17,9 +17,17 @@ export default defineConfig({
   server: {
     proxy: {
       '/uniswap-api': {
-        target: 'https://beta.trade-api.gateway.uniswap.org',
+        target: 'https://trade-api.gateway.uniswap.org',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/uniswap-api/, '/v1'),
+        configure: (proxy, _options) => {
+          proxy.on('proxyReq', (proxyReq, req, _res) => {
+            // Ensure headers are forwarded correctly
+            if (req.headers['x-api-key']) {
+              proxyReq.setHeader('x-api-key', req.headers['x-api-key'])
+            }
+          })
+        },
       },
     },
   },
