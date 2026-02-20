@@ -4,6 +4,9 @@ A dungeon-themed swap interface that uses a D20 roll to set your slippage. Built
 
 ---
 
+> **Read the mechanics below before swapping.** Bad D20 rolls set high slippage (up to 5%) — you can get much less output than you expect, or lose a significant chunk of your swap. Use at your own risk.
+
+
 ## Game rules
 
 The app has three screens.
@@ -89,13 +92,7 @@ Choose one of three classes. Your choice is kept for the session.
 
 ## Disclaimer
 
-**Use at your own risk.** This is an experimental, game-style interface. Slippage is determined by a random D20 roll, not by you. Bad rolls (e.g. 1–5) use high slippage (3–5%), which can mean:
-
-- **Worse execution** — you may get less output than in a normal UI.
-- **MEV / front‑running** — bots can exploit visible high-slippage transactions.
-- **Loss of funds** — in the worst case, a “rogue” (malicious actor) or bad market conditions can result in meaningful loss. Do not use with funds you cannot afford to lose.
-
-The “Rogue” in the game is a character class, not a guarantee against real-world theft or exploitation. This project is for fun and education, not as a secure trading tool.
+Use at your own risk. Slippage is set by a random D20 roll; bad rolls use 3–5% slippage, so you can get far less output (or lose a large part of the swap). MEV bots can also exploit high-slippage txs. Don't use with funds you can't afford to lose. *Rogue, Wizard, and Paladin = in-game classes only.* For fun and education, not a secure trading tool.
 
 ---
 
