@@ -5,6 +5,7 @@ import { config } from './config/wagmi'
 import { DemoContext, DEMO_WALLET } from './config/demo'
 import { ConnectButton } from './components/ConnectButton'
 import { SwapWidget } from './components/SwapWidget'
+import { CharacterSelect, type CharacterClass, getCharacterIcon } from './components/CharacterSelect'
 
 const queryClient = new QueryClient()
 
@@ -18,45 +19,28 @@ const FALLING_ELEMENTS = [
   '✨', '⚡', '🔮', '✨', '🎲', '⚄', '⚅', '✨', '🛡️', '⚔️'
 ]
 
-interface ClickEffect {
-  id: number
-  x: number
-  y: number
-  type: 'fireball' | 'salute'
-}
-
 function App() {
   const [isDemoMode, setIsDemoMode] = useState(false)
-  const [clickEffects, setClickEffects] = useState<ClickEffect[]>([])
+  const [selectedCharacter, setSelectedCharacter] = useState<CharacterClass | null>(null)
   const toggleDemo = useCallback(() => setIsDemoMode((prev) => !prev), [])
 
-  const handleClick = useCallback((e: MouseEvent) => {
-    // Don't trigger on interactive elements
-    const target = e.target as HTMLElement
-    if (target.tagName === 'BUTTON' || target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.closest('button') || target.closest('input') || target.closest('select')) {
-      return
+  // Load character from localStorage on mount
+  useEffect(() => {
+    const stored = localStorage.getItem('dnd-character') as CharacterClass | null
+    if (stored && ['Rogue', 'Wizard', 'Paladin'].includes(stored)) {
+      setSelectedCharacter(stored)
     }
-
-    const effectType: 'fireball' | 'salute' = Math.random() > 0.5 ? 'fireball' : 'salute'
-    const newEffect: ClickEffect = {
-      id: Date.now() + Math.random(),
-      x: e.clientX,
-      y: e.clientY,
-      type: effectType,
-    }
-    
-    setClickEffects((prev) => [...prev, newEffect])
-    
-    // Remove effect after animation completes
-    setTimeout(() => {
-      setClickEffects((prev) => prev.filter((eff) => eff.id !== newEffect.id))
-    }, 2000)
   }, [])
 
-  useEffect(() => {
-    window.addEventListener('click', handleClick)
-    return () => window.removeEventListener('click', handleClick)
-  }, [handleClick])
+  const handleCharacterSelect = useCallback((character: CharacterClass) => {
+    setSelectedCharacter(character)
+  }, [])
+
+  const handleChangeCharacter = useCallback(() => {
+    localStorage.removeItem('dnd-character')
+    localStorage.removeItem('dnd-rogue-reroll-used') // Also reset reroll for new character
+    setSelectedCharacter(null)
+  }, [])
 
   return (
     <WagmiProvider config={config}>
@@ -71,20 +55,6 @@ function App() {
             ))}
           </div>
 
-          {/* Click effect animations */}
-          {clickEffects.map((effect) => (
-            <div
-              key={effect.id}
-              className={`click-effect click-effect-${effect.type}`}
-              style={{
-                left: `${effect.x}px`,
-                top: `${effect.y}px`,
-              }}
-            >
-              {effect.type === 'fireball' ? '🔥' : '✨'}
-            </div>
-          ))}
-
           <div className="app">
             {/* Header */}
             <header className="header">
@@ -95,19 +65,33 @@ function App() {
                   <div className="logo-tagline">Exchange Your Loot</div>
                 </div>
               </div>
-              <ConnectButton />
+              <div className="header-actions">
+                {selectedCharacter && (
+                  <button className="character-change-btn" onClick={handleChangeCharacter} title="Change Character">
+                    <span className="character-change-icon">{getCharacterIcon(selectedCharacter)}</span>
+                    <span className="character-change-text">Character</span>
+                  </button>
+                )}
+                <ConnectButton />
+              </div>
             </header>
 
             {/* Main swap area */}
             <main className="swap-container">
-              {!API_KEY && (
-                <div className="api-key-banner">
-                  Add your Uniswap API key to <code>.env</code> to enable swaps:<br />
-                  <code>VITE_UNISWAP_API_KEY=your_key_here</code><br />
-                  Get one at <a href="https://developer.uniswap.org/" target="_blank" rel="noopener noreferrer">developer.uniswap.org</a>
-                </div>
+              {!selectedCharacter ? (
+                <CharacterSelect onSelect={handleCharacterSelect} />
+              ) : (
+                <>
+                  {!API_KEY && (
+                    <div className="api-key-banner">
+                      Add your Uniswap API key to <code>.env</code> to enable swaps:<br />
+                      <code>VITE_UNISWAP_API_KEY=your_key_here</code><br />
+                      Get one at <a href="https://developer.uniswap.org/" target="_blank" rel="noopener noreferrer">developer.uniswap.org</a>
+                    </div>
+                  )}
+                  <SwapWidget selectedCharacter={selectedCharacter} />
+                </>
               )}
-              <SwapWidget />
             </main>
 
             {/* Footer */}

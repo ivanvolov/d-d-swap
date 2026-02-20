@@ -127,7 +127,7 @@ export function useSwap() {
   )
 
   const executeSwap = useCallback(
-    async (tokenIn: Token) => {
+    async (tokenIn: Token, customSlippage?: number) => {
       // Read latest values from refs to avoid stale closures
       if (demoRef.current) {
         setState((prev) => ({ ...prev, swapping: true, error: null }))
@@ -197,6 +197,11 @@ export function useSwap() {
 
         if (permitData && typeof permitData === 'object') {
           swapRequest.permitData = permitData
+        }
+
+        // Add custom slippage tolerance if provided (as decimal, e.g., 0.05 for 5%)
+        if (customSlippage !== undefined) {
+          swapRequest.slippageTolerance = customSlippage / 100
         }
 
         // Step 3: Get swap transaction

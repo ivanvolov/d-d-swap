@@ -5,6 +5,8 @@ import { TokenSelector } from './TokenSelector'
 import { useSwap } from '../hooks/useSwap'
 import { useTokenBalance } from '../hooks/useTokenBalance'
 import { useDemo } from '../config/demo'
+import type { CharacterClass } from './CharacterSelect'
+import { D20RollModal } from './D20RollModal'
 
 const DND_MESSAGES = [
   'Roll for success!',
@@ -21,7 +23,11 @@ function getRandomMessage() {
   return DND_MESSAGES[Math.floor(Math.random() * DND_MESSAGES.length)]
 }
 
-export function SwapWidget() {
+interface SwapWidgetProps {
+  selectedCharacter: CharacterClass
+}
+
+export function SwapWidget({ selectedCharacter }: SwapWidgetProps) {
   const { isConnected: walletConnected } = useAccount()
   const { isDemoMode } = useDemo()
   const isConnected = walletConnected || isDemoMode
@@ -37,6 +43,7 @@ export function SwapWidget() {
   const [amountOut, setAmountOut] = useState('')
   const [tradeType, setTradeType] = useState<'EXACT_INPUT' | 'EXACT_OUTPUT'>('EXACT_INPUT')
   const [successMessage, setSuccessMessage] = useState('')
+  const [showD20Modal, setShowD20Modal] = useState(false)
 
   const balanceIn = useTokenBalance(tokenIn)
   const balanceOut = useTokenBalance(tokenOut)
@@ -92,10 +99,20 @@ export function SwapWidget() {
     setTradeType('EXACT_INPUT')
   }, [tokenIn, tokenOut])
 
-  const handleSwap = useCallback(async () => {
-    await executeSwap(tokenIn)
+  const handleSwap = useCallback(() => {
+    // Intercept swap - show D20 modal instead of executing directly
+    setShowD20Modal(true)
+  }, [])
+
+  const handleD20Confirm = useCallback(async (slippage: number) => {
+    setShowD20Modal(false)
+    await executeSwap(tokenIn, slippage)
     setSuccessMessage(getRandomMessage())
   }, [executeSwap, tokenIn])
+
+  const handleD20Cancel = useCallback(() => {
+    setShowD20Modal(false)
+  }, [])
 
   const gasEstimate = quoteResult?.quote?.gasFeeUSD
     ? `~$${Number(quoteResult.quote.gasFeeUSD).toFixed(2)}`
@@ -207,7 +224,7 @@ export function SwapWidget() {
             </div>
           )}
           <div className="swap-detail-row">
-            <span>Slippage</span>
+            <span>Dungeon Tax</span>
             <span>0.5%</span>
           </div>
         </div>
@@ -259,9 +276,18 @@ export function SwapWidget() {
                   : !quoteResult
                     ? 'Enter an amount'
                     : isDemoMode
-                      ? 'Swap (Demo)'
-                      : 'Cast Swap'}
-        </button>
+                      ? 'Embark (Demo)'
+                      : 'Embark'}
+          </button>
+      )}
+
+      {/* D20 Roll Modal */}
+      {showD20Modal && (
+        <D20RollModal
+          character={selectedCharacter}
+          onConfirm={handleD20Confirm}
+          onCancel={handleD20Cancel}
+        />
       )}
     </div>
   )

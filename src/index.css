@@ -247,6 +247,55 @@ body {
   text-transform: uppercase;
 }
 
+/* ===== Header Actions ===== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.character-change-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--magic-gold-dark);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(184, 134, 11, 0.2));
+  color: var(--magic-gold);
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
+}
+
+.character-change-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--magic-gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(184, 134, 11, 0.3));
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+  filter: brightness(1.1);
+}
+
+.character-change-icon {
+  font-size: 20px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.character-change-image {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 4px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.character-change-text {
+  font-size: 14px;
+}
+
 /* ===== Connect Button ===== */
 .connect-area {
   display: flex;
@@ -823,6 +872,17 @@ button.swap-balance:hover {
     gap: 12px;
   }
 
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .character-change-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
   .logo-text {
     font-size: 22px;
   }
@@ -872,4 +932,432 @@ button.swap-balance:hover {
 .token-dropdown::-webkit-scrollbar-thumb {
   background: var(--border-color);
   border-radius: 3px;
+}
+
+/* ===== Character Select ===== */
+.character-select-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 40px 20px;
+}
+
+.character-select-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.character-select-title {
+  font-family: 'Cinzel', serif;
+  font-size: 42px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--magic-gold), var(--magic-gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  margin-bottom: 12px;
+}
+
+.character-select-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.character-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  width: 100%;
+}
+
+.character-card {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.character-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  animation: characterIconFloat 3s ease-in-out infinite;
+}
+
+.character-image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.character-image {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.character-card:hover .character-image {
+  transform: translateY(-8px) scale(1.05);
+}
+
+@keyframes characterIconFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
+
+.character-name {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.character-passive {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ===== D20 Roll Modal ===== */
+.d20-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.d20-modal-content {
+  background: linear-gradient(135deg, var(--parchment-light) 0%, var(--parchment-medium) 100%);
+  border: 4px solid var(--magic-gold-dark);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    0 0 80px rgba(212, 175, 55, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  text-align: center;
+  position: relative;
+  animation: modalSlideIn 0.4s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(-50px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.d20-modal-header {
+  margin-bottom: 32px;
+}
+
+.d20-modal-header h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.d20-dice-container {
+  margin: 40px 0;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.d20-dice {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  perspective: 1000px;
+}
+
+.d20-face {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--magic-gold), var(--magic-gold-dark));
+  border: 4px solid var(--ink-dark);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.d20-dice.rolling .d20-face {
+  animation: diceRoll 0.1s linear infinite;
+}
+
+.d20-dice.landed .d20-face {
+  animation: diceLand 0.6s ease-out;
+}
+
+.d20-dice.landed .d20-face.final {
+  animation: diceLand 0.6s ease-out, dicePulse 1s ease-in-out 0.6s;
+}
+
+@keyframes diceRoll {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25% {
+    transform: rotateX(90deg) rotateY(90deg) rotateZ(90deg);
+  }
+  50% {
+    transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg);
+  }
+  75% {
+    transform: rotateX(270deg) rotateY(270deg) rotateZ(270deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+  }
+}
+
+@keyframes diceLand {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+  }
+  50% {
+    transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg) scale(1.2);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg) scale(1);
+  }
+}
+
+@keyframes dicePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.4),
+      inset 0 2px 4px rgba(255, 255, 255, 0.3),
+      0 0 0 rgba(212, 175, 55, 0);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.4),
+      inset 0 2px 4px rgba(255, 255, 255, 0.3),
+      0 0 40px rgba(212, 175, 55, 0.8);
+  }
+}
+
+.wild-magic-banner {
+  margin: 20px 0;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(106, 26, 154, 0.3), rgba(74, 20, 140, 0.3));
+  border: 2px solid var(--mystical-purple);
+  border-radius: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mystical-purple-light);
+  text-shadow: 0 0 20px rgba(106, 26, 154, 0.8);
+  animation: wildMagicPulse 1s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(106, 26, 154, 0.5);
+}
+
+@keyframes wildMagicPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 30px rgba(106, 26, 154, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(106, 26, 154, 0.8);
+  }
+}
+
+.roll-result-banner {
+  margin: 24px 0;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--parchment-dark), var(--parchment-medium));
+  border: 3px solid var(--magic-gold-dark);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.roll-result-emoji {
+  font-size: 48px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.roll-result-message {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.roll-result-slippage {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.d20-reroll-btn {
+  margin: 16px auto;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 2px solid var(--magic-gold-dark);
+  background: linear-gradient(135deg, var(--magic-gold), var(--magic-gold-dark));
+  color: var(--ink-dark);
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  display: block;
+}
+
+.d20-reroll-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+  filter: brightness(1.1);
+}
+
+.d20-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.d20-confirm-btn,
+.d20-cancel-btn {
+  flex: 1;
+  padding: 16px;
+  border-radius: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.d20-confirm-btn {
+  border: 3px solid var(--magic-gold-dark);
+  background: linear-gradient(135deg, var(--magic-gold), var(--magic-gold-dark));
+  color: var(--ink-dark);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.d20-confirm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6);
+  filter: brightness(1.1);
+}
+
+.d20-cancel-btn {
+  border: 3px solid var(--text-dim);
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.d20-cancel-btn:hover {
+  border-color: var(--error-red);
+  color: var(--error-red);
+  background: rgba(196, 30, 58, 0.1);
+}
+
+/* ===== Responsive adjustments for character select and modal ===== */
+@media (max-width: 480px) {
+  .character-select-title {
+    font-size: 32px;
+  }
+
+  .character-select-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .character-icon {
+    font-size: 48px;
+  }
+
+  .d20-modal-content {
+    padding: 24px;
+  }
+
+  .d20-modal-header h2 {
+    font-size: 24px;
+  }
+
+  .d20-dice {
+    width: 100px;
+    height: 100px;
+  }
+
+  .d20-face {
+    font-size: 36px;
+  }
+
+  .roll-result-message {
+    font-size: 18px;
+  }
+
+  .d20-modal-actions {
+    flex-direction: column;
+  }
 }
