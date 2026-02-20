@@ -1,73 +1,107 @@
-# React + TypeScript + Vite
+# D&D Swap
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A dungeon-themed swap interface that uses a D20 roll to set your slippage. Built with React, TypeScript, Vite, and the Uniswap Trading API. Swap between two tokens (e.g. ETH ↔ USDC) with a dice roll instead of a static “Dungeon Tax.”
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Game rules
 
-## React Compiler
+The app has three screens.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Screen 1 — Character select
 
-## Expanding the ESLint configuration
+Choose one of three classes. Your choice is kept for the session.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Class      | Passive rule |
+|-----------|---------------|
+| Rogue     | One free reroll per session (use it on the D20 screen). |
+| Wizard    | 10% chance of a **Wild Magic** roll: reroll and take the **worse** result. |
+| Paladin   | D20 result is never below 6 (floor of 6; no critical fails from the dice). |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Screen 2 — Swap screen
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Standard swap UI: amount in, amount out (live quote), confirm.
+- Styled with dungeon/parchment theme.
+- Slippage is labeled **"Dungeon Tax."**
+- Click **"Embark"** to go to the roll screen — the swap is **not** executed until after the roll.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Screen 3 — The roll
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. A D20 is rolled (1–20, random) and shown with a short animation.
+2. A result banner appears based on the roll.
+3. Slippage sent to the swap API is chosen from this table:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Roll   | Result                 | Slippage to API |
+|--------|------------------------|-----------------|
+| 1      | Critical fail — "A Goblin robbed you!" | 5%    |
+| 2–5    | Bad omen               | 3%              |
+| 6–10   | Uneventful journey     | 1% (default)    |
+| 11–15  | Favorable winds        | 0.5%            |
+| 16–19  | Swift & true           | 0.3%            |
+| 20     | Natural 20 — "The gods smile upon you!" | 0.1% |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+4. **Class passives** (Rogue reroll, Wizard Wild Magic, Paladin floor) are applied at this step.
+5. **Rogue only:** a **"Reroll"** button appears if the free reroll is still available.
+6. After you confirm the roll (and any reroll), the Uniswap swap runs with the chosen slippage.
+
+---
+
+## Launch
+
+### Prerequisites
+
+- Node.js 18+
+- npm or pnpm
+
+### Setup
+
+1. **Clone and install**
+
+   ```bash
+   git clone <repo-url>
+   cd xswap
+   npm install
+   ```
+
+2. **Environment**
+
+   Copy `.env.example` to `.env` and fill in:
+
+   - `VITE_UNISWAP_API_KEY` — get one at [Uniswap Developer](https://developer.uniswap.org/)
+   - `VITE_WC_PROJECT_ID` (optional) — from [WalletConnect Cloud](https://cloud.walletconnect.com/)
+
+3. **Run**
+
+   ```bash
+   npm run dev
+   ```
+
+   Open the URL shown (usually `http://localhost:5173`).
+
+### Other commands
+
+- `npm run build` — production build
+- `npm run preview` — serve the production build locally
+- `npm run lint` — run ESLint
+
+
+---
+
+## Disclaimer
+
+**Use at your own risk.** This is an experimental, game-style interface. Slippage is determined by a random D20 roll, not by you. Bad rolls (e.g. 1–5) use high slippage (3–5%), which can mean:
+
+- **Worse execution** — you may get less output than in a normal UI.
+- **MEV / front‑running** — bots can exploit visible high-slippage transactions.
+- **Loss of funds** — in the worst case, a “rogue” (malicious actor) or bad market conditions can result in meaningful loss. Do not use with funds you cannot afford to lose.
+
+The “Rogue” in the game is a character class, not a guarantee against real-world theft or exploitation. This project is for fun and education, not as a secure trading tool.
+
+---
+
+## Stack
+
+- React 19, TypeScript, Vite
+- Uniswap Trading API (two hardcoded tokens, e.g. ETH → USDC)
+- wagmi, viem, TanStack Query
+- Optional: WalletConnect for wallet connection

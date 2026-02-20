@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/uniswap-api/:path*",
-      "destination": "https://beta.trade-api.gateway.uniswap.org/v1/:path*"
+      "destination": "https://trade-api.gateway.uniswap.org/v1/:path*"
     }
   ]
 }
