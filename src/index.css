@@ -206,7 +206,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 32px;
+  padding: 14px 24px;
 }
 
 .logo {
@@ -217,7 +217,7 @@ body {
 }
 
 .logo-corn {
-  font-size: 40px;
+  font-size: 34px;
   animation: diceRoll 4s ease-in-out infinite;
   filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
 }
@@ -231,7 +231,7 @@ body {
 
 .logo-text {
   font-family: 'Cinzel', serif;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
   background: linear-gradient(135deg, var(--magic-gold), var(--magic-gold-dark));
   -webkit-background-clip: text;
@@ -445,13 +445,13 @@ body {
 .swap-header {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .swap-header h2 {
   font-family: 'Cinzel', serif;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--ink-dark);
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
@@ -459,7 +459,7 @@ body {
 
 .swap-header-corn {
   font-family: 'Cinzel', serif;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-dim);
   font-style: italic;
   font-weight: 500;
@@ -946,24 +946,24 @@ button.swap-balance:hover {
 
 .character-select-header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 .character-select-title {
   font-family: 'Cinzel', serif;
-  font-size: 42px;
+  font-size: 34px;
   font-weight: 700;
   background: linear-gradient(135deg, var(--magic-gold), var(--magic-gold-dark));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .character-select-subtitle {
   font-family: 'Cinzel', serif;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--text-dim);
   font-style: italic;
 }
@@ -1091,12 +1091,12 @@ button.swap-balance:hover {
 }
 
 .d20-modal-header {
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .d20-modal-header h2 {
   font-family: 'Cinzel', serif;
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--ink-dark);
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
@@ -1324,7 +1324,7 @@ button.swap-balance:hover {
 /* ===== Responsive adjustments for character select and modal ===== */
 @media (max-width: 480px) {
   .character-select-title {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .character-select-grid {
@@ -1341,7 +1341,7 @@ button.swap-balance:hover {
   }
 
   .d20-modal-header h2 {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .d20-dice {
