@@ -1,6 +1,8 @@
 # D&D Swap
 
-A dungeon-themed swap interface that uses a D20 roll to set your slippage. Built with React, TypeScript, Vite, and the Uniswap Trading API. Swap between two tokens (e.g. ETH ↔ USDC) with a dice roll instead of a static “Dungeon Tax.”
+A dungeon-themed swap interface that uses a D20 roll to set your slippage. Built with React, TypeScript, and Vite. Swap between two tokens (e.g. ETH ↔ USDC) with a dice roll instead of a static “Dungeon Tax.”
+
+**Live Uniswap quotes and swaps are not included by default.** Use **demo mode** for fake quotes, or follow **[docs/swap-integration.md](docs/swap-integration.md)** to add the Uniswap Trading API with the `swap-integration` skill.
 
 ---
 
@@ -23,7 +25,7 @@ Choose one of three classes. Your choice is kept for the session.
 
 ### Screen 2 — Swap screen
 
-- Standard swap UI: amount in, amount out (live quote), confirm.
+- Standard swap UI: amount in, amount out (live quote when API is integrated), confirm.
 - Styled with dungeon/parchment theme.
 - Slippage is labeled **"Dungeon Tax."**
 - Click **"Embark"** to go to the roll screen — the swap is **not** executed until after the roll.
@@ -32,7 +34,7 @@ Choose one of three classes. Your choice is kept for the session.
 
 1. A D20 is rolled (1–20, random) and shown with a short animation.
 2. A result banner appears based on the roll.
-3. Slippage sent to the swap API is chosen from this table:
+3. Slippage sent to the swap layer is chosen from this table:
 
 | Roll   | Result                 | Slippage to API |
 |--------|------------------------|-----------------|
@@ -45,7 +47,16 @@ Choose one of three classes. Your choice is kept for the session.
 
 4. **Class passives** (Rogue reroll, Wizard Wild Magic, Paladin floor) are applied at this step.
 5. **Rogue only:** a **"Reroll"** button appears if the free reroll is still available.
-6. After you confirm the roll (and any reroll), the Uniswap swap runs with the chosen slippage.
+6. After you confirm the roll (and any reroll), the swap runs with the chosen slippage (demo: simulated; with API: on-chain).
+
+---
+
+## Add live Uniswap swaps
+
+See **[docs/swap-integration.md](docs/swap-integration.md)** for:
+
+- How to get a **Uniswap Trading API key** ([developer portal](https://developers.uniswap.org/dashboard))
+- The **`npx skills add uniswap/uniswap-ai --skill swap-integration`** command
 
 ---
 
@@ -62,16 +73,13 @@ Choose one of three classes. Your choice is kept for the session.
 
    ```bash
    git clone <repo-url>
-   cd xswap
+   cd d-d-swap
    npm install
    ```
 
 2. **Environment**
 
-   Copy `.env.example` to `.env` and fill in:
-
-   - `VITE_UNISWAP_API_KEY` — get one at [Uniswap Developer](https://developer.uniswap.org/)
-   - `VITE_WC_PROJECT_ID` (optional) — from [WalletConnect Cloud](https://cloud.walletconnect.com/)
+   Copy `.env.example` to `.env` and set `VITE_WC_PROJECT_ID` if you use WalletConnect (optional). Add Uniswap API variables after following `docs/swap-integration.md`.
 
 3. **Run**
 
@@ -99,6 +107,6 @@ Use at your own risk. Slippage is set by a random D20 roll; bad rolls use 3–5%
 ## Stack
 
 - React 19, TypeScript, Vite
-- Uniswap Trading API (two hardcoded tokens, e.g. ETH → USDC)
 - wagmi, viem, TanStack Query
-- Optional: WalletConnect for wallet connection
+- Optional: WalletConnect / Reown for wallet connection
+- Optional: Uniswap Trading API (via `docs/swap-integration.md` + skill)

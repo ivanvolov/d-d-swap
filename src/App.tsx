@@ -9,8 +9,6 @@ import { CharacterSelect, type CharacterClass, getCharacterIcon } from './compon
 
 const queryClient = new QueryClient()
 
-const API_KEY = import.meta.env.VITE_UNISWAP_API_KEY
-
 // More D&D themed falling elements
 const FALLING_ELEMENTS = [
   '🎲', '⚄', '⚅', '🎲', '✨', '🎲', '⚄', '✨', '🎲', '⚅',
@@ -82,13 +80,10 @@ function App() {
                 <CharacterSelect onSelect={handleCharacterSelect} />
               ) : (
                 <>
-                  {!API_KEY && (
-                    <div className="api-key-banner">
-                      Add your Uniswap API key to <code>.env</code> to enable swaps:<br />
-                      <code>VITE_UNISWAP_API_KEY=your_key_here</code><br />
-                      Get one at <a href="https://developer.uniswap.org/" target="_blank" rel="noopener noreferrer">developer.uniswap.org</a>
-                    </div>
-                  )}
+                  <div className="api-key-banner">
+                    Live quotes and swaps are not wired in this template. Use <strong>Demo mode</strong> to try the UI, or open{' '}
+                    <code>docs/swap-integration.md</code> and run the <code>swap-integration</code> skill to connect the Uniswap Trading API.
+                  </div>
                   <SwapWidget selectedCharacter={selectedCharacter} />
                 </>
               )}
@@ -96,7 +91,7 @@ function App() {
 
             {/* Footer */}
             <footer className="footer">
-              Powered by <a href="https://uniswap.org" target="_blank" rel="noopener noreferrer">Uniswap</a> Trading API &middot; Built with magical incantations
+              Swap UI template &middot; Add live routing via <code>docs/swap-integration.md</code>
             </footer>
           </div>
         </DemoContext.Provider>
