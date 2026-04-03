@@ -57,6 +57,7 @@ See **[docs/swap-integration.md](docs/swap-integration.md)** for:
 
 - How to get a **Uniswap Trading API key** ([developer portal](https://developers.uniswap.org/dashboard))
 - The **`npx skills add uniswap/uniswap-ai --skill swap-integration`** command
+- **Example prompts** for Claude Code / Cursor (copy-paste) and **Claude Code** setup (`.claude/skills/` vs `@` the skill file)
 
 ---
 
