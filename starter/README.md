@@ -15,17 +15,32 @@ npm run dev
 
 Open the URL (usually `http://localhost:5173`), make sure **Demo mode** is on, and walk the flow: choose a class → enter an amount → **Embark** → roll the D20 → the swap "confirms" with a fake hash. No wallet, no funds, no API key required.
 
-## 2. Add the Uniswap skill
+## 2. Get an API key
+
+Create one at [developers.uniswap.org/dashboard](https://developers.uniswap.org/dashboard), copy `.env.example` to `.env`, and set `VITE_UNISWAP_API_KEY`. Never paste the raw key into chat — just tell the assistant it's in `.env`.
+
+## 3. Install the skill
 
 ```bash
 npx skills add uniswap/uniswap-ai --skill swap-integration
 ```
 
-## 3. Let the assistant wire the Trading API
+When prompted, pick your agent and choose **Global** scope. It installs to `~/.agents/skills/swap-integration/SKILL.md`.
 
-Open this folder in Claude Code / Cursor and follow **[`docs/swap-integration.md`](docs/swap-integration.md)** — it has the exact prompts, the endpoints (`/quote`, `/check_approval`, `/swap`), the required headers, the Vite dev proxy, and where the API key goes. When the assistant finishes, this app has live routing and real swaps — matching `../final/`.
+## 4. Give the assistant one prompt
 
-> Put your `VITE_UNISWAP_API_KEY` in a local `.env` (copy `.env.example`). Never paste the raw key into chat — just tell the assistant it's in `.env`.
+Open this folder in Claude Code (or Cursor) and paste:
+
+```text
+Read and follow ~/.agents/skills/swap-integration/SKILL.md to integrate the Uniswap Trading API
+into this Vite + React + wagmi app. Wire it into the existing SwapWidget and useSwap hook, add the
+dev proxy so the browser can call the API, and keep demo mode working. Also remove the placeholder
+"live quotes and swaps are not wired" banner in App.tsx (and any other stale "not wired" template
+copy) so the UI reflects that live swaps are now active. My VITE_UNISWAP_API_KEY is already in
+.env — don't ask me to paste it.
+```
+
+When the assistant finishes, restart the dev server and this app has live routing and real swaps — matching `../final/`. Full details in **[`docs/swap-integration.md`](docs/swap-integration.md)**.
 
 ---
 

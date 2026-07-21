@@ -36,34 +36,41 @@ Launch `starter/`, toggle **Demo mode**, and walk the flow: pick a class → ent
 make starter
 ```
 
-### 2. Add the Uniswap skill
-From inside `starter/`, install the skill that carries Uniswap's integration knowledge:
+### 2. Get an API key
+Create one at [developers.uniswap.org/dashboard](https://developers.uniswap.org/dashboard), copy `starter/.env.example` to `starter/.env`, and set `VITE_UNISWAP_API_KEY`.
+
+### 3. Install the skill
+From inside `starter/`:
 
 ```bash
 npx skills add uniswap/uniswap-ai --skill swap-integration
 ```
 
-### 3. Let your AI assistant wire the Trading API
-In Claude Code / Cursor, point at the skill and prompt it. The exact, tested prompts live in [`starter/docs/swap-integration.md`](starter/docs/swap-integration.md). The core one:
+When prompted, pick your agent and choose **Global** scope. It installs to `~/.agents/skills/swap-integration/SKILL.md`.
+
+### 4. Give your AI assistant one prompt
+Open `starter/` in Claude Code (or Cursor) and paste:
 
 ```text
-Follow the swap-integration skill (SKILL.md) and integrate the Uniswap Trading API into this project.
-Stack: Vite, React, wagmi, existing SwapWidget + useSwap hook.
-Implement POST /quote, /check_approval, /swap to trade-api.gateway.uniswap.org with x-api-key
-and x-universal-router-version: 2.0; add VITE_UNISWAP_API_KEY; add the dev proxy in vite.config.ts;
-keep demo mode working. My API key is in .env — don't ask me to paste it in chat.
+Read and follow ~/.agents/skills/swap-integration/SKILL.md to integrate the Uniswap Trading API
+into this Vite + React + wagmi app. Wire it into the existing SwapWidget and useSwap hook, add the
+dev proxy so the browser can call the API, and keep demo mode working. Also remove the placeholder
+"live quotes and swaps are not wired" banner in App.tsx (and any other stale "not wired" template
+copy) so the UI reflects that live swaps are now active. My VITE_UNISWAP_API_KEY is already in
+.env — don't ask me to paste it.
 ```
 
-You never open the API reference by hand — the skill knows the endpoints, headers, the CORS proxy, and the approval step, and applies them to this exact codebase. When it finishes, your `starter/` looks like `final/`. Get an API key at [developers.uniswap.org/dashboard](https://developers.uniswap.org/dashboard) and put it in `starter/.env` (copy `.env.example`).
+The skill file already contains the full flow (quote, approval, swap, headers, proxy, supported chains), so the assistant reads it and applies it to this codebase. When it finishes, your `starter/` looks like `final/`. Details in [`starter/docs/swap-integration.md`](starter/docs/swap-integration.md).
 
-### 4. Go agentic with Trading Tools
-The **same** package ships skills that make the assistant itself a trader. See [`trading-tools/README.md`](trading-tools/README.md):
+### 5. Go agentic with Trading Tools
+The `uniswap-ai` marketplace also ships plugins that make the assistant itself a trader (`dca-bot`, `index-bot`, `copy-trade`). These install as Claude Code **plugins**, not `npx skills add`:
 
-```bash
-npx skills add Uniswap/uniswap-ai
+```text
+/plugin marketplace add Uniswap/uniswap-ai
+/plugin install uniswap-trading-tools
 ```
 
-Then prompt, e.g. *"using the dca-bot skill, set up a recurring daily buy of ETH with USDC."* The assistant now executes a **strategy** against the Trading API rather than a single swap.
+Then prompt, e.g. *"using the dca-bot skill, set up a daily DCA of 10 USDG into ETH on Robinhood Chain, confirm mode."* The assistant executes a **strategy** against the Trading API rather than a single swap. Full steps in [`trading-tools/README.md`](trading-tools/README.md).
 
 ---
 
@@ -76,20 +83,9 @@ Then prompt, e.g. *"using the dca-bot skill, set up a recurring daily buy of ETH
 
 ---
 
-## Background: what Uniswap ships here
-
-- **Uniswap Trading API** — routing, liquidity aggregation, and best execution across v2/v3/v4 + UniswapX via 25+ market makers. Keys from the Developer Platform ([developers.uniswap.org/dashboard](https://developers.uniswap.org/dashboard)), docs at [api-docs.uniswap.org](https://api-docs.uniswap.org).
-- **Uniswap AI Skills** (`uniswap/uniswap-ai`) — `swap-integration` (steps 2–3) plus the **Trading Tools**: `dca-bot`, `index-bot`, `copy-trade` (step 4). One install: `npx skills add uniswap/uniswap-ai`.
-
----
-
 ## Make targets
 
 - `make starter` / `make final` — run each app (ports 5173 / 5174)
 - `make install` — install deps for both
 - `make build` — production build of both
 - `make clean` — remove `node_modules` and `dist` from both
-
-## Deployment note
-
-To deploy `final/`, point your host's root directory at `final/` (the app no longer lives at the repo root).

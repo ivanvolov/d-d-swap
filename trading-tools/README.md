@@ -1,47 +1,56 @@
 # Trading Tools — skills that make your AI agent a trader
 
-Step 3 of the main tutorial (`../starter/` → `../final/`) used a skill to wire the Trading API **into a frontend**. This is the other half of Uniswap AI Skills: skills that give the **AI agent itself** the ability to run **trading strategies** on Uniswap — no UI, no custom integration.
+Step 4 of the main tutorial (`../starter/` → `../final/`) used a skill to wire the Trading API **into a frontend**. This is the other half of Uniswap AI Skills: skills that give the **AI agent itself** the ability to run **trading strategies** on Uniswap.
 
-These are **agent skills**, not app features. You don't add them to the D&D frontend. You install them and then *prompt* your assistant to run a strategy.
+These are **agent skills, not app features.** You don't add them to the D&D frontend. They run in any working directory, keep their own JSON state file, and delegate every swap to the same Trading API flow from `swap-integration`.
 
 ---
 
 ## The three Trading Tools
 
-All three ship in the same `uniswap/uniswap-ai` package (built for Robinhood Chain, working across any chain Uniswap Skills support):
+All ship in the `uniswap-trading-tools` plugin:
 
-- **`dca-bot`** — schedule recurring buys (dollar-cost averaging).
-- **`index-bot`** — build and rebalance a weighted basket of tokens.
-- **`copy-trade`** — mirror a target wallet's trades, with your own guardrails.
+- **`dca-bot`** — dollar-cost-average a fixed amount into a token on a schedule, optionally gated on a price condition.
+- **`index-bot`** — build a weighted basket, buy it in one pass, and rebalance on a cadence.
+- **`copy-trade`** — mirror a target wallet's trades, bounded by guardrails.
 
-## Install (one line, whole package)
+Each is a thin strategy layer: it owns cadence, guardrails, and state, and hands execution to `swap-integration` + `viem-integration`. It never reimplements swap logic.
 
-```bash
-npx skills add Uniswap/uniswap-ai
+## Install (Claude Code plugins)
+
+These are plugins, **not** `npx skills add`. From inside Claude Code:
+
+```text
+/plugin marketplace add Uniswap/uniswap-ai
+/plugin install uniswap-trading-tools
+/plugin install uniswap-trading      # swap-integration (prerequisite)
+/plugin install uniswap-viem         # viem-integration (prerequisite)
 ```
+
+Installing as plugins registers the skills properly, so the assistant finds them by name.
+
+## Target chain
+
+The tools read a **target-chain template** for chain id, contract addresses, and the tradable token list. The bundled reference template is **Robinhood Chain (chainId 4663)** — the Trading API is live there, and the tradable set is ETH / USDG / WETH.
 
 ## Try it
 
-Once installed, you talk to your assistant in plain language and it drives the Trading API for you. Example prompts:
+Run in a scratch folder with your Uniswap API key in `.env`, then prompt:
 
 ```text
-Using the dca-bot skill, set up a recurring daily buy of ETH using 50 USDC per day.
-Explain the schedule and show me the strategy config before executing anything.
+Using the dca-bot skill, set up a daily DCA of 10 USDG into ETH on Robinhood Chain (chainId 4663).
+Use confirm mode. Show me the strategy config, the state file you'd write, and the first Trading API
+quote — but stop at the confirmation gate and do not broadcast. My API key is in .env.
 ```
 
-```text
-Using the index-bot skill, build a basket that's 50% ETH / 30% WBTC / 20% UNI and
-tell me how it would rebalance.
-```
-
-The idea: in the frontend tutorial a skill wrote code into your app. Here the skill hands your AI agent a **strategy** and the ability to execute it against Uniswap. Same package, same one-line install — this is the "agentic finance" direction: give an agent a wallet and let it trade.
+The assistant resolves tokens from the template, builds the strategy, pulls a live quote through the Trading API, and pauses for approval.
 
 ## Trying it without funds
 
-You don't need to fire a real strategy with real funds to see how this works. Ask the assistant to **plan and show the config, or the first order it *would* place**, and stop before broadcasting. The skill's own `SKILL.md` (installed by the command above) is the source of truth for exact config fields, scheduling, and any dry-run flags.
+The default **`confirm` mode** asks you to approve before every broadcast. To see the whole flow at zero cost, run a strategy and **decline at the confirmation gate** — you still get the plan, the state file, and a real quote, but nothing is sent. (Autonomous mode is the opposite end: it requires a spend cap, a token allowlist, a dry-run, and a kill switch before it will act unattended.)
 
 ---
 
 ## Why it matters
 
-One package (`uniswap/uniswap-ai`), two very different powers: **integrate swaps into an app** *and* **turn an agent into a trader** — each a single `npx skills add …` away.
+Uniswap's AI skills cover two very different powers: **integrate swaps into an app** (the `swap-integration` skill) *and* **turn an agent into a trader** (the trading-tools plugins). Same Trading API underneath, strategy layered on top.
