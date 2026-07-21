@@ -86,7 +86,7 @@ function App() {
                     <div className="api-key-banner">
                       Add your Uniswap API key to <code>.env</code> to enable swaps:<br />
                       <code>VITE_UNISWAP_API_KEY=your_key_here</code><br />
-                      Get one at <a href="https://developer.uniswap.org/" target="_blank" rel="noopener noreferrer">developer.uniswap.org</a>
+                      Get one at <a href="https://developers.uniswap.org/dashboard" target="_blank" rel="noopener noreferrer">developers.uniswap.org/dashboard</a>
                     </div>
                   )}
                   <SwapWidget selectedCharacter={selectedCharacter} />

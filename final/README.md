@@ -70,7 +70,7 @@ Choose one of three classes. Your choice is kept for the session.
 
    Copy `.env.example` to `.env` and fill in:
 
-   - `VITE_UNISWAP_API_KEY` — get one at [Uniswap Developer](https://developer.uniswap.org/)
+   - `VITE_UNISWAP_API_KEY` — get one at [Uniswap Developer Dashboard](https://developers.uniswap.org/dashboard)
    - `VITE_WC_PROJECT_ID` (optional) — from [WalletConnect Cloud](https://cloud.walletconnect.com/)
 
 3. **Run**

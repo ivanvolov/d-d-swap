@@ -54,7 +54,7 @@ and x-universal-router-version: 2.0; add VITE_UNISWAP_API_KEY; add the dev proxy
 keep demo mode working. My API key is in .env — don't ask me to paste it in chat.
 ```
 
-You never open the API reference by hand — the skill knows the endpoints, headers, the CORS proxy, and the approval step, and applies them to this exact codebase. When it finishes, your `starter/` looks like `final/`. Get an API key at [developers.uniswap.org](https://developers.uniswap.org) and put it in `starter/.env` (copy `.env.example`).
+You never open the API reference by hand — the skill knows the endpoints, headers, the CORS proxy, and the approval step, and applies them to this exact codebase. When it finishes, your `starter/` looks like `final/`. Get an API key at [developers.uniswap.org/dashboard](https://developers.uniswap.org/dashboard) and put it in `starter/.env` (copy `.env.example`).
 
 ### 4. Go agentic with Trading Tools
 The **same** package ships skills that make the assistant itself a trader. See [`trading-tools/README.md`](trading-tools/README.md):
@@ -78,7 +78,7 @@ Then prompt, e.g. *"using the dca-bot skill, set up a recurring daily buy of ETH
 
 ## Background: what Uniswap ships here
 
-- **Uniswap Trading API** — routing, liquidity aggregation, and best execution across v2/v3/v4 + UniswapX via 25+ market makers. Keys from the Developer Platform ([developers.uniswap.org](https://developers.uniswap.org)), docs at [api-docs.uniswap.org](https://api-docs.uniswap.org).
+- **Uniswap Trading API** — routing, liquidity aggregation, and best execution across v2/v3/v4 + UniswapX via 25+ market makers. Keys from the Developer Platform ([developers.uniswap.org/dashboard](https://developers.uniswap.org/dashboard)), docs at [api-docs.uniswap.org](https://api-docs.uniswap.org).
 - **Uniswap AI Skills** (`uniswap/uniswap-ai`) — `swap-integration` (steps 2–3) plus the **Trading Tools**: `dca-bot`, `index-bot`, `copy-trade` (step 4). One install: `npx skills add uniswap/uniswap-ai`.
 
 ---

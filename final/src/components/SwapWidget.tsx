@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useAccount, useChainId } from 'wagmi'
-import { POPULAR_TOKENS, formatTokenAmount, type Token } from '../config/tokens'
+import { POPULAR_TOKENS, formatTokenAmount, explorerTxUrl, type Token } from '../config/tokens'
 import { TokenSelector } from './TokenSelector'
 import { useSwap } from '../hooks/useSwap'
 import { useTokenBalance } from '../hooks/useTokenBalance'
@@ -245,11 +245,11 @@ export function SwapWidget({ selectedCharacter }: SwapWidgetProps) {
             <div className="swap-demo-notice">Demo mode - no real transaction sent</div>
           ) : (
             <a
-              href={`https://etherscan.io/tx/${txHash}`}
+              href={explorerTxUrl(tokenIn.chainId, txHash)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              View on Etherscan
+              View transaction
             </a>
           )}
           <button className="swap-new-btn" onClick={clearTx}>
