@@ -35,15 +35,16 @@ The tools read a **target-chain template** for chain id, contract addresses, and
 
 ## Try it
 
-Run in a scratch folder with your Uniswap API key in `.env`, then prompt:
+Copy `.env.example` to `.env` and fill in your Uniswap API key + agent wallet (see below), then prompt:
 
 ```text
-Using the dca-bot skill, set up a daily DCA of 10 USDG into ETH on Robinhood Chain (chainId 4663).
-Use confirm mode. Show me the strategy config, the state file you'd write, and the first Trading API
-quote — but stop at the confirmation gate and do not broadcast. My API key is in .env.
+Using the dca-bot skill, set up a daily DCA of 0.01 ETH into WETH on Robinhood Chain (chainId 4663),
+confirm mode. The API key and agent wallet are already in .env — use them, don't ask. Guardrails:
+0.01 ETH per-run and per-day caps. Pull the first Trading API quote and stop at the confirmation
+gate — don't broadcast.
 ```
 
-The assistant resolves tokens from the template, builds the strategy, pulls a live quote through the Trading API, and pauses for approval.
+The assistant resolves tokens from the template, builds the strategy, pulls a live quote, and pauses for approval — end to end in ~20s.
 
 ## Trying it without funds
 
